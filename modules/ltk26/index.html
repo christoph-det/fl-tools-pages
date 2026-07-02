@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LTK26 Medienbriefing</title>
+  <style>
+    :root {
+      --teal: #005f6b;
+      --teal-soft: #e7f3f4;
+      --yellow: #ffc928;
+      --ink: #1f2430;
+      --text: #4d5563;
+      --muted: #7a8291;
+      --paper: #faf8f2;
+      --white: #ffffff;
+      --line: rgba(31,36,48,.14);
+      --shadow: 0 18px 50px rgba(0,70,80,.10);
+      --radius: 22px;
+      --radius-action: 8px;
+      --font-head: Poppins, Inter, Avenir, Montserrat, system-ui, -apple-system, Segoe UI, sans-serif;
+      --font-body: Poppins, Inter, Open Sans, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--teal); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 44px;
+      align-items: center;
+      padding: 56px 0;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -.035em; font-family: var(--font-head); }
+    h1 {
+      max-width: 720px;
+      font-size: clamp(42px, 8vw, 88px);
+      line-height: .94;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .accent { color: var(--teal); }
+    .lead {
+      margin: 22px 0 0;
+      max-width: 680px;
+      color: var(--text);
+      font-size: clamp(18px, 2.5vw, 24px);
+      line-height: 1.42;
+      font-weight: 600;
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 12px;
+      color: var(--text);
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .hero-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--teal-soft);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+    .hero-image img { aspect-ratio: 4/3; object-fit: cover; }
+    .caption { color: var(--muted); font-size: 13px; line-height: 1.45; padding: 14px 16px 16px; margin: 0; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(250,248,242,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+    nav .wrap::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    main { padding: 28px 0 70px; }
+    section {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: var(--shadow);
+      margin: 20px 0;
+      scroll-margin-top: 76px;
+    }
+    h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.02;
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-size: clamp(21px, 3vw, 28px);
+      line-height: 1.1;
+      margin: 26px 0 12px;
+    }
+    p { color: var(--text); line-height: 1.62; }
+    .intro { font-size: 20px; font-weight: 600; color: var(--ink); max-width: 840px; }
+    .grid { display: grid; gap: 16px; }
+    .two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .four { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+    }
+    .card strong { display: block; margin-bottom: 8px; }
+    .card p, .card ul { margin: 0; }
+    ul, ol { color: var(--text); line-height: 1.6; padding-left: 20px; }
+    li + li { margin-top: 7px; }
+    .rule { border-left: 5px solid var(--teal); }
+    .yellow-rule { border-left: 5px solid var(--yellow); }
+    .no-rule { border-left: 5px solid #d95f4f; }
+
+    .todo {
+      border: 2px dashed #d9a53f;
+      background: #fff8e8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #7a5c14;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+    .todo::before { content: "Offen · "; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+
+    .ref-card { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: start; }
+    .ref-card img { border-radius: 16px; border: 1px solid var(--line); }
+
+    .swatch {
+      min-height: 110px;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid var(--line);
+      font-weight: 800;
+    }
+    .swatch small { display: block; color: inherit; opacity: .74; font-weight: 600; margin-top: 4px; }
+    .dark { color: var(--white); }
+
+    .type-box {
+      background: var(--teal);
+      color: var(--white);
+      border-radius: 18px;
+      padding: clamp(20px, 4vw, 32px);
+    }
+    .type-box .sample {
+      font-size: clamp(36px, 8vw, 82px);
+      line-height: .94;
+      font-weight: 900;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .type-box p { color: rgba(255,255,255,.86); font-weight: 600; margin-bottom: 0; }
+
+    .type-scale { display: grid; gap: 10px; margin-top: 16px; }
+    .type-row { display: grid; grid-template-columns: 160px 1fr; gap: 14px; align-items: baseline; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: #fff; }
+    .type-row .role { color: var(--teal); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+    .type-row .demo { margin: 0; color: var(--ink); }
+    .type-row small { display: block; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .demo-display { font-family: var(--font-head); font-weight: 900; text-transform: uppercase; letter-spacing: -.04em; font-size: clamp(26px, 4vw, 40px); line-height: .98; }
+    .demo-head { font-family: var(--font-head); font-weight: 700; font-size: clamp(20px, 3vw, 28px); letter-spacing: -.02em; }
+    .demo-lead { font-weight: 600; font-size: 19px; }
+    .demo-body { font-weight: 400; font-size: 16px; line-height: 1.6; }
+    .demo-label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--teal); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0 4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: var(--radius-action);
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .btn-primary { background: var(--yellow); color: #29251d; }
+    .btn-secondary { background: transparent; color: var(--teal); border-color: var(--teal); }
+    .btn-ghost { background: transparent; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; padding: 13px 6px; font-weight: 700; }
+    .on-teal { background: var(--teal); border-radius: 18px; padding: 18px; }
+    .on-teal .btn-secondary { color: #fff; border-color: rgba(255,255,255,.85); }
+
+    .template {
+      min-height: 360px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: linear-gradient(135deg, var(--teal), #0a7480);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+    .template.light { background: var(--white); color: var(--ink); }
+    .template h4 {
+      max-width: 440px;
+      font-size: clamp(27px, 4.4vw, 42px);
+      line-height: .98;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+    .template p { color: inherit; opacity: .82; font-weight: 600; }
+    .cta {
+      align-self: flex-start;
+      display: inline-flex;
+      background: var(--yellow);
+      color: #29251d;
+      padding: 13px 16px;
+      border-radius: var(--radius-action);
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .mini-label {
+      display: inline-block;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-radius: 999px;
+      padding: 6px 9px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .brandbar { display:flex; align-items:center; gap:18px; margin-bottom: 26px; }
+    .brandbar img { width: 190px; height:auto; }
+    .font-sample { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: #fff; }
+    .font-sample .letters { font-family: var(--font-head); font-size: clamp(36px, 7vw, 74px); line-height: .95; font-weight: 800; letter-spacing: -.05em; }
+    .font-sample .body-copy { font-family: var(--font-body); color: var(--text); max-width: 760px; }
+    .robot-module { display:grid; grid-template-columns: .8fr 1.2fr; gap: 20px; align-items:center; background: linear-gradient(135deg, #fff, var(--teal-soft)); }
+    .robot-module img { width: min(260px, 100%); border-radius: 18px; mix-blend-mode: multiply; justify-self:center; }
+    .quote-block { border-left: 5px solid var(--teal); padding: 18px 20px; background: var(--teal-soft); border-radius: 0 18px 18px 0; }
+    .quote-block p { margin: 0; color: var(--ink); font-weight: 600; }
+    .website-pulls { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .website-pulls .pull { border:1px solid var(--line); border-radius:16px; padding:14px; background:#fff; }
+    .website-pulls .pull strong { color: var(--teal); }
+
+    .quickstart { background: var(--ink); color: var(--white); }
+    .quickstart h2, .quickstart p { color: var(--white); }
+    .quick-grid { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+    .quick { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 14px; }
+    .quick b { display:block; color: var(--yellow); margin-bottom: 4px; }
+    .agent-box { background: var(--teal-soft); }
+    .agent-prompt {
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      color: var(--ink);
+      background: #fff;
+      font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .copy-status { display:inline-flex; align-items:center; min-height: 42px; color: var(--teal); font-weight: 800; }
+    .section-index { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .section-index a { text-decoration:none; color: var(--ink); background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; font-weight:800; }
+    .copy-table { display:grid; gap: 10px; }
+    .copy-row { display:grid; grid-template-columns: 180px 1fr; gap: 14px; align-items:start; border:1px solid var(--line); border-radius:16px; padding:14px; background:#fff; }
+    .copy-row .label { color: var(--teal); font-weight:900; text-transform:uppercase; letter-spacing:.04em; font-size:12px; }
+    .copy-row p { margin:0; color: var(--ink); font-weight:600; }
+    .copy-row small { display:block; color: var(--muted); margin-top:5px; line-height:1.45; }
+    .tone-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; }
+    .do-dont-row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+
+    .fact-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .fact { border:1px solid var(--line); border-radius:16px; padding:14px; background:#fff; }
+    .fact b { display:block; color: var(--teal); font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+    .fact span { font-weight:700; color: var(--ink); }
+    .fact small { display:block; color: var(--muted); margin-top:4px; }
+
+    .audience { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; }
+    .aud { border:1px solid var(--line); border-radius:16px; padding:14px; background:#fff; }
+    .aud .pct { font-family: var(--font-head); font-weight:900; font-size: clamp(28px, 4vw, 40px); color: var(--teal); letter-spacing: -.03em; }
+    .aud p { margin:6px 0 0; font-size:14px; }
+
+    footer { padding: 36px 0 60px; color: var(--muted); }
+
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .hero { grid-template-columns: 1fr; gap: 26px; padding: 34px 0; }
+      .hero-image { order: -1; }
+      .hero-image img { aspect-ratio: 16/10; }
+      .brandbar { margin-bottom: 18px; }
+      .brandbar img { width: 150px; }
+      .robot-module, .website-pulls, .quick-grid, .section-index, .tone-grid, .do-dont-row, .fact-grid, .audience { grid-template-columns: 1fr; }
+      .copy-row, .type-row { grid-template-columns: 1fr; }
+      .two, .three, .four, .ref-card { grid-template-columns: 1fr; }
+      section { margin: 14px 0; }
+      .card { padding: 16px; }
+      .chip { font-size: 13px; padding: 8px 10px; }
+      .template { min-height: 310px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="brandbar"><img src="assets/logo.svg" alt="Future-Law Logo"><span class="kicker">LTK26 Medienbriefing</span></div>
+        <h1>So sollen die <span class="accent">LTK26-Medien</span> aussehen</h1>
+        <p class="lead">Dieses Briefing ist die Arbeitsgrundlage für Social Media, Ads, Website, Newsletter und Event-Medien. Es legt fest, wie LTK26 wirkt: hell, klar, professionell, menschlich und schnell verständlich.</p>
+        <div class="hero-meta">
+          <span class="chip">10 Jahre Legal Tech Konferenz</span>
+          <span class="chip">11. November 2026</span>
+          <span class="chip">Park Hyatt Vienna</span>
+          <span class="chip">#LTK26</span>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/reference-vibe.png" alt="Warme Designreferenz für LTK26" />
+        <figcaption class="caption">Stimmungsrichtung: warm, hell, menschlich. Die Referenz ist kein starres Key Visual, sondern zeigt die gewünschte Tonalität.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#quickstart">Kurzfassung</a>
+      <a href="#agent">Agent-Prompt</a>
+      <a href="#fakten">Fakten</a>
+      <a href="#marke">Marke</a>
+      <a href="#farben">Farben</a>
+      <a href="#schrift">Typografie</a>
+      <a href="#ui">UI-Elemente</a>
+      <a href="#copy">Textbausteine</a>
+      <a href="#templates">Templates</a>
+      <a href="#workflow">Workflow</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <section id="quickstart" class="quickstart">
+      <h2>Kurzfassung für das Team</h2>
+      <p class="intro">Wenn ein Asset entsteht, zuerst diese fünf Punkte prüfen. Sie sind wichtiger als Einzelgeschmack.</p>
+      <div class="quick-grid">
+        <div class="quick"><b>1. Hell</b>Warm Paper, Weiß, helle Fotos. Dunkle Poster nur als Ausnahme.</div>
+        <div class="quick"><b>2. Reduziert</b>Ein Hook, ein Nutzen, ein CTA. Keine überladenen Badges.</div>
+        <div class="quick"><b>3. Wiedererkennbar</b>Poppins, Teal, Gelb und Future-Law als klarer Absender.</div>
+        <div class="quick"><b>4. Menschlich</b>Echte Konferenz, echte Praxis, echte Rollen. KI ist Thema, nicht Deko.</div>
+        <div class="quick"><b>5. Geprüft</b>Mobile 5-Sekunden-Test und Faktencheck gegen Abschnitt 1.</div>
+      </div>
+    </section>
+
+    <section id="agent" class="agent-box">
+      <h2>Agent-Prompt zum Kopieren</h2>
+      <p class="intro">Diesen Prompt verwenden, wenn ein Agent Texte, Social Assets, Bildprompts, Anzeigenvarianten oder strukturierte Daten für LTK26 erstellen soll.</p>
+      <textarea id="agentPrompt" class="agent-prompt" readonly>Arbeite für Future-Law an Medien zur Legal Tech Konferenz 2026 (LTK26). Verwende dieses Briefing als verbindliche Grundlage.
+
+Ziel: Erstelle Inhalte, die hell, klar, professionell, menschlich und in wenigen Sekunden verständlich sind. LTK26 soll nicht wie generische KI-Werbung wirken, sondern wie eine hochwertige B2B-Fachkonferenz für Rechtsabteilungen, Kanzleien, Legal-Tech-Anbieter und Unternehmen.
+
+Fixe Fakten:
+- Datum: Mittwoch, 11. November 2026
+- Ort: Park Hyatt Vienna
+- Anlass: 10 Jahre Legal Tech Konferenz
+- Kennzahlen: 400+ Teilnehmende, 50+ Vortragende
+- Hashtag: #LTK26
+- Absender: Future-Law
+- Schreibweisen: Future-Law, Legal Tech Konferenz, LTK26, KI
+
+Gestaltung:
+- Heller Grundlook: Warm Paper, Weiß, helle echte Eventfotos
+- Farben: Teal #005F6B als Hauptfarbe, Yellow #FFC928 nur für CTA/Akzent
+- Typografie: Poppins; starke kurze Headlines, ruhige Subline, keine langen Textblöcke
+- Bildsprache: echte Eventfotos, Menschen in Austausch/Workshop/Bühne; keine generischen KI-Gesichter, keine Roboterhände, keine dunklen Tech-Klischees
+- Hierarchie pro Asset: Hook -> Nutzen -> Datum/Ort -> CTA
+
+Sprache:
+- Sie-Form
+- klar, konkret, praxisnah
+- keine Buzzword-Ketten, keine Angstmache, keine Sätze wie "Die Zukunft ist jetzt"
+- Kernidee: Menschen, Prozesse und Technologie müssen zusammenspielen; KI ist Werkzeug, nicht Selbstzweck.
+
+Gib Ergebnisse strukturiert aus. Wenn du Visuals oder Ads erstellst, liefere pro Variante: Format, Ziel, Hook, Subline, CTA, Bildidee, Layout-Hinweise und Prüfhinweis.
+
+Wenn du strukturierte Daten erstellst, gib valides JSON aus und verwende klare Felder wie format, zielgruppe, hook, subline, cta, bildidee, farben, text_hierarchie und pruefung.</textarea>
+      <div class="btn-row">
+        <button id="copyAgentPrompt" class="btn btn-primary" type="button">Prompt kopieren</button>
+        <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="basis">
+      <h2>Basis des Systems</h2>
+      <p>Die Abschnitte sind so aufgebaut, dass Menschen und Agents daraus direkt arbeiten können: Fakten zuerst, dann visuelle Regeln, Sprache, Formate und Qualitätscheck.</p>
+      <div class="section-index">
+        <a href="#fakten">01 Basisdaten</a>
+        <a href="#zielgruppen">02 Zielgruppen</a>
+        <a href="#richtung">03 Richtung</a>
+        <a href="#referenzen">04 Referenzen</a>
+        <a href="#marke">05 Marke &amp; Logo</a>
+        <a href="#farben">06 Farben</a>
+        <a href="#schrift">07 Typografie</a>
+        <a href="#ui">08 UI-Elemente</a>
+        <a href="#inhalt">09 Leitidee</a>
+        <a href="#bildsprache">10 Bildsprache</a>
+        <a href="#copy">11 Text &amp; Sprache</a>
+        <a href="#templates">12 Templates</a>
+      </div>
+    </section>
+
+    <section id="fakten">
+      <h2>1. Basisdaten LTK26</h2>
+      <p class="intro">Diese Fakten gelten für alle Assets. Keine alten Grafiken, alten Posts oder Zwischenstände als Quelle verwenden.</p>
+      <div class="fact-grid">
+        <div class="fact"><b>Datum</b><span>Mittwoch, 11. November 2026</span><small>Schreibweise: „11. November 2026" oder „11.11.2026"</small></div>
+        <div class="fact"><b>Ort</b><span>Park Hyatt Vienna</span><small>Am Hof 2, 1010 Wien — auf Visuals reicht „Park Hyatt Vienna"</small></div>
+        <div class="fact"><b>Hashtag</b><span>#LTK26</span><small>Für Social Copy; auf Visuals nur einsetzen, wenn es wirklich Platz und Zweck hat</small></div>
+        <div class="fact"><b>Anlass</b><span>10 Jahre Legal Tech Konferenz</span><small>Jubiläum als Kampagnenklammer</small></div>
+        <div class="fact"><b>Kennzahlen</b><span>400+ Teilnehmende · 50+ Vortragende</span><small>Nur diese beiden Zahlen kommunizieren</small></div>
+        <div class="fact"><b>Formate</b><span>Vorträge · Workshops · Round Tables · StartUp Room</span><small>Plus Networking-Slots über den Tag</small></div>
+        <div class="fact"><b>Ticket-Link</b><span>legaltech.future-law.at/tickets</span><small>Immer dieses Ziel für Ticket-CTAs, ggf. mit UTM</small></div>
+        <div class="fact"><b>Kontakt Partner</b><span>f.punzet@future-law.at</span><small>Für Partner-, Aussteller- und Medienanfragen</small></div>
+        <div class="fact"><b>Absender</b><span>Future-Law</span><small>Schreibweise immer mit Bindestrich</small></div>
+      </div>
+      <p class="todo">Noch ergänzen: Ticketpreise, Ticketkategorien, Early-Bird-Fristen, Kampagnen-Timeline und finale Programm-Meilensteine.</p>
+    </section>
+
+    <section id="zielgruppen">
+      <h2>2. Zielgruppen</h2>
+      <p>Die LTK ist eine B2B-Fachkonferenz. Die Medien müssen für Entscheider:innen und Umsetzer:innen im juristischen Umfeld funktionieren, nicht für ein breites Consumer-Publikum.</p>
+      <div class="audience">
+        <div class="aud"><span class="pct">30%</span><p><strong>Rechtsabteilungen</strong><br>In-house / Corporate Legal</p></div>
+        <div class="aud"><span class="pct">30%</span><p><strong>Anwaltskanzleien</strong><br>von Einzelkanzlei bis Großkanzlei</p></div>
+        <div class="aud"><span class="pct">25%</span><p><strong>Legal-Tech-Anbieter</strong><br>Solution Providers &amp; Start-ups</p></div>
+        <div class="aud"><span class="pct">15%</span><p><strong>Weitere</strong><br>Investoren, öffentliche Hand, Next Generation</p></div>
+      </div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card rule"><strong>Konsequenz für die Ansprache</strong><p>Sie-Form, fachlich, konkret. Keine Übertreibung, keine Drohung, keine leeren Zukunftsformeln. Der Nutzen muss sofort erkennbar sein.</p></div>
+        <div class="card yellow-rule"><strong>Next Generation</strong><p>Studierende und Berufseinsteiger:innen können etwas direkter angesprochen werden. Die Gestaltung bleibt dieselbe; nur Ton und Einstieg dürfen leichter sein.</p></div>
+      </div>
+    </section>
+
+    <section id="richtung">
+      <h2>3. Richtung</h2>
+      <p class="intro">Alle Medien sollen aus demselben System kommen. Unterschiedliche Formate sind erlaubt, aber Absender, Farben, Ton und Aufbau bleiben gleich.</p>
+      <div class="grid three">
+        <div class="card rule"><strong>Hell</strong><p>Weißraum, Warm Paper, echte Fotos und klare Kontraste statt dunkler Tech-Poster.</p></div>
+        <div class="card rule"><strong>Konsistent</strong><p>Gleiche Farben, gleiche CTA-Logik, gleiche Typografie und dieselbe Informationshierarchie.</p></div>
+        <div class="card rule"><strong>Merkbar</strong><p>Das Jubiläum, Teal und Gelb bilden die visuelle Klammer der Kampagne.</p></div>
+      </div>
+    </section>
+
+    <section id="referenzen">
+      <h2>4. Referenzen</h2>
+      <p class="intro">Die Referenzen zeigen Richtung und Prioritäten. Sie sind kein Auftrag, Motive oder Layouts eins zu eins zu kopieren.</p>
+      <div class="grid two">
+        <div class="card ref-card">
+          <img src="assets/reference-vibe.png" alt="Referenzbild 1" />
+          <div>
+            <h3>Referenz A</h3>
+            <ul>
+              <li><strong>Übernehmen:</strong> helle, freundliche Business-Atmosphäre.</li>
+              <li><strong>Übernehmen:</strong> Menschlichkeit, echte Interaktion, dezente digitale Ebene.</li>
+              <li><strong>Nicht übernehmen:</strong> generische Portrait-Ästhetik als einziges Motivprinzip.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card ref-card">
+          <img src="assets/reference-designer.jpeg" alt="Referenzbild 2" />
+          <div>
+            <h3>Referenz B</h3>
+            <ul>
+              <li><strong>Übernehmen:</strong> starker Hook, Teal/Gelb, Jubiläumsbezug.</li>
+              <li><strong>Reduzieren:</strong> weniger Kreise, Badges, QR-Codes, Icons und Nebenbotschaften.</li>
+              <li><strong>Prinzip:</strong> Hook -> Nutzen -> Datum/Ort -> CTA. Genau in dieser Reihenfolge.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marke">
+      <h2>5. Marke, Logo &amp; Absender</h2>
+      <p>Absender ist immer <strong>Future-Law</strong>. Die Veranstaltung heißt <strong>Legal Tech Konferenz</strong>, kurz <strong>LTK26</strong>. Das Logo bestätigt den Absender; die Botschaft führt.</p>
+      <div class="grid three">
+        <div class="card rule"><strong>Platzierung</strong><p>Oben links oder unten links auf ruhiger heller Fläche. Nie direkt auf unruhige Fotos setzen.</p></div>
+        <div class="card rule"><strong>Größe &amp; Schutzraum</strong><p>Präsent, aber nicht dominant. Rundherum mindestens die Logohöhe als Freiraum lassen.</p></div>
+        <div class="card no-rule"><strong>Don't</strong><p>Nicht verzerren, einfärben, mit Effekten versehen oder mit anderen Logos zu einer Wortmarke kombinieren.</p></div>
+      </div>
+      <p class="todo">Noch ergänzen: finaler Logo-Ordner mit SVG/PNG, positiv/negativ und ggf. Versionen mit Claim.</p>
+
+      <h3>Roboter als Markenelement</h3>
+      <div class="card robot-module">
+        <img src="assets/robot.jpg" alt="Future-Law Roboter">
+        <div>
+          <p>Der Future-Law Roboter kann als wiedererkennbares Detail für AI und Legal Tech eingesetzt werden. Er darf helfen, aber nicht die Konferenzästhetik dominieren.</p>
+          <ul>
+            <li><strong>Do:</strong> als kleines Detail, Sticker, Icon-Modul oder wiederkehrender Akzent.</li>
+            <li><strong>Don't:</strong> als Hauptmotiv jeder Anzeige oder als kindlicher Comic-Effekt.</li>
+            <li><strong>Regel:</strong> Erst Mensch und Praxis, dann Technologie-Symbolik.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Partner &amp; Co-Branding</h3>
+      <p>Partner werden gesammelt und geordnet gezeigt. Sie sind wichtig, aber sie dürfen die Kampagnenbotschaft nicht zerlegen.</p>
+      <div class="grid three">
+        <div class="card rule"><strong>Logozone</strong><p>Partnerlogos stehen gesammelt in einer eigenen weißen bzw. hellen Zone (meist unten) — nie verstreut über das Motiv.</p></div>
+        <div class="card rule"><strong>Hierarchie</strong><p>Gold vor Silber vor Partner; Größenstaffelung nach Stufe, innerhalb einer Stufe gleiche Größe.</p></div>
+        <div class="card no-rule"><strong>Don't</strong><p>Keine Partnerlogos auf Fotos, in Headlines oder größer als das Future-Law Logo.</p></div>
+      </div>
+      <p class="todo">Noch abgleichen: garantierte Logo-Platzierungen je Sponsoring-Stufe und finale Reihenfolge der Logoleiste.</p>
+    </section>
+
+    <section id="farben">
+      <h2>6. Farben</h2>
+      <p>Die Palette ist bewusst klein. Teal baut Wiedererkennung auf, Gelb führt zur Aktion, helle Flächen halten die Medien seriös und gut lesbar.</p>
+      <div class="grid four">
+        <div class="swatch dark" style="background:#005f6b">LTK Teal <small>#005F6B · Hauptfarbe</small></div>
+        <div class="swatch" style="background:#ffc928">Jubilee Yellow <small>#FFC928 · CTA &amp; Akzent</small></div>
+        <div class="swatch" style="background:#faf8f2">Warm Paper <small>#FAF8F2 · Hintergrund</small></div>
+        <div class="swatch dark" style="background:#1f2430">Ink <small>#1F2430 · Text &amp; dunkle Sonderflächen</small></div>
+      </div>
+      <div class="grid four" style="margin-top:12px">
+        <div class="swatch" style="background:#e7f3f4">Teal Soft <small>#E7F3F4 · Flächen-Tint, Badges</small></div>
+        <div class="swatch" style="background:#ffffff">Weiß <small>#FFFFFF · Karten &amp; Logozonen</small></div>
+        <div class="swatch" style="background:#fff; color:var(--text)">Text Grau <small>#4D5563 · Fließtext</small></div>
+        <div class="swatch" style="background:#fff; color:var(--muted)">Muted <small>#7A8291 · Captions, Meta</small></div>
+      </div>
+      <h3>Verteilung</h3>
+      <div class="grid three">
+        <div class="card rule"><strong>70%</strong><p>Warm Paper, Weiß oder helle Fotos als Grundfläche.</p></div>
+        <div class="card rule"><strong>25%</strong><p>Teal für Markenfläche, Kanten, Labels und zentrale Hervorhebungen.</p></div>
+        <div class="card yellow-rule"><strong>5%</strong><p>Gelb für CTA oder eine einzelne Hervorhebung. Nicht dekorativ streuen.</p></div>
+      </div>
+      <h3>Kontrast-Regeln</h3>
+      <div class="grid three">
+        <div class="card rule"><strong>Auf hell</strong><p>Text in Ink oder Teal. Gelb nicht als Schriftfarbe verwenden, sondern als Fläche mit dunklem Text.</p></div>
+        <div class="card rule"><strong>Auf Teal</strong><p>Text ausschließlich in Weiß (oder Gelb für einzelne Wörter/CTAs). Kein Grau auf Teal.</p></div>
+        <div class="card rule"><strong>Auf Gelb</strong><p>Text ausschließlich in Ink bzw. dunklem Braunton — nie Weiß, nie Teal.</p></div>
+      </div>
+    </section>
+
+    <section id="schrift">
+      <h2>7. Typografie</h2>
+      <p><strong>Poppins</strong> ist die Schrift für alle Medien. Eine Schriftfamilie reicht: stark genug für Headlines, ruhig genug für Fließtext und robust in Canva, Web und Print.</p>
+      <div class="font-sample">
+        <div class="letters">Poppins für alles</div>
+        <p class="body-copy"><strong>Primär:</strong> Poppins in allen Schnitten. <strong>Fallback</strong> (nur wenn Poppins technisch nicht verfügbar ist, z.&nbsp;B. E-Mail): Inter, dann System Sans. Keine zweite Schriftfamilie einführen.</p>
+      </div>
+      <h3>Hierarchie</h3>
+      <p>Wichtig sind Rollen, nicht exakte Pixelgrößen. Jede Textebene hat eine klare Aufgabe:</p>
+      <div class="type-scale">
+        <div class="type-row"><span class="role">Display</span><p class="demo demo-display">Was kommt nach der ersten KI-Welle?<small>ExtraBold/Black · VERSALIEN · für den einen Hook pro Asset · max. 2 Zeilen</small></p></div>
+        <div class="type-row"><span class="role">Headline</span><p class="demo demo-head">Prozesse neu denken<small>Bold · Groß-/Kleinschreibung · für Abschnitte, Slides, Karten</small></p></div>
+        <div class="type-row"><span class="role">Lead / Subline</span><p class="demo demo-lead">Konkrete Beispiele, Workshops und Austausch für die Praxis.<small>SemiBold · ergänzt den Hook um den Nutzen · 1–2 Zeilen</small></p></div>
+        <div class="type-row"><span class="role">Body</span><p class="demo demo-body">Fließtext in Regular oder Medium mit ruhiger Zeilenhöhe. Auf Visuals nur kurze Texte; längere Erklärungen gehören auf Website oder Newsletter.<small>Regular/Medium · nie in Versalien · nie auf unruhige Fotos</small></p></div>
+        <div class="type-row"><span class="role">Label / Meta</span><p class="demo demo-label">11. November 2026 · Park Hyatt Vienna<small>Bold · VERSALIEN · gesperrt · für Datum, Ort, Kategorien, Badges</small></p></div>
+      </div>
+      <div class="grid three" style="margin-top:16px">
+        <div class="card rule"><strong>Versalien</strong><p>Nur Display und Labels. Nie ganze Absätze in Großbuchstaben.</p></div>
+        <div class="card rule"><strong>Hervorhebung</strong><p>Maximal 1-2 Hervorhebungen pro Asset. Entweder Teal oder Gelb, nicht alles gleichzeitig.</p></div>
+        <div class="card rule"><strong>Zahlen</strong><p>Große Zahlen („10 Jahre", „400+") dürfen als Gestaltungselement groß gesetzt werden — im Display-Stil.</p></div>
+      </div>
+    </section>
+
+    <section id="ui">
+      <h2>8. UI-Elemente</h2>
+      <p class="intro">Diese Bausteine halten alle Medien zusammen: Social-Grafik, Landingpage, Newsletter, Slides und Event-Screens.</p>
+
+      <h3>Buttons &amp; Links</h3>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#">Ticket jetzt sichern</a>
+        <a class="btn btn-secondary" href="#">Programm ansehen</a>
+        <a class="btn btn-ghost" href="#">Mehr erfahren</a>
+      </div>
+      <div class="on-teal btn-row" style="margin-top:10px">
+        <a class="btn btn-primary" href="#">Ticket jetzt sichern</a>
+        <a class="btn btn-secondary" href="#">Programm ansehen</a>
+      </div>
+      <div class="grid three" style="margin-top:16px">
+        <div class="card yellow-rule"><strong>Primär</strong><p>Gelb, dunkler Text, kurzer aktiver CTA. Genau einer pro Asset oder Ansicht.</p></div>
+        <div class="card rule"><strong>Sekundär</strong><p>Teal-Outline auf hellem Grund, weiße Outline auf Teal. Nur für Nebenaktionen.</p></div>
+        <div class="card rule"><strong>Text-Link</strong><p>Teal, unterstrichen. In Fließtext und für tertiäre Aktionen.</p></div>
+      </div>
+
+      <h3>Form-Logik: rund vs. eckig</h3>
+      <div class="grid three">
+        <div class="card rule"><strong>Flächen sind weich</strong><p>Karten, Bilder und Module bekommen großzügige Radien. Das macht die Medien zugänglich.</p></div>
+        <div class="card rule"><strong>Aktionen sind kompakt</strong><p>Buttons und CTAs haben kleinere Radien. Dadurch bleiben sie klar als Handlung erkennbar.</p></div>
+        <div class="card rule"><strong>Meta ist Pill</strong><p>Chips und Badges (Datum, Ort, Kategorie) sind voll gerundet — klein, leise, informativ.</p></div>
+      </div>
+
+      <h3>Karten, Chips &amp; Zitate</h3>
+      <div class="grid three">
+        <div class="card"><strong>Karte</strong><p>Weiß, 1px Linie, weicher Schatten, klare interne Hierarchie: Label -> Titel -> Text.</p></div>
+        <div class="card"><span class="mini-label">Chip / Badge</span><p>Für Metadaten und Kategorien. Teal Soft Hintergrund, Teal Text, Versalien.</p></div>
+        <div class="card"><div class="quote-block"><p>„Zitate stehen im Teal-Soft-Block mit Teal-Kante."</p></div><p style="margin-top:10px">Für Speaker-Zitate und die Leitidee — immer mit Name und Funktion darunter.</p></div>
+      </div>
+
+      <h3>Weitere Regeln</h3>
+      <div class="grid three">
+        <div class="card rule"><strong>Icons</strong><p>Ein Stil: Outline-Icons mit gleichmäßiger Strichstärke und runden Enden (z.&nbsp;B. Lucide). Keine Emoji-Mischung in offiziellen Assets.</p></div>
+        <div class="card rule"><strong>Speaker-Module</strong><p>Immer gleich: Foto, Name, Funktion, Unternehmen. Keine Sonderlayouts für einzelne Personen.</p></div>
+        <div class="card rule"><strong>Zustände &amp; Zugänglichkeit</strong><p>Im Web: sichtbarer Fokus-Ring (Teal), Hover dezent, ausreichende Kontraste (siehe Farben). Gilt für Landingpages und Formulare.</p></div>
+      </div>
+    </section>
+
+    <section id="inhalt">
+      <h2>9. Inhaltliche Leitidee LTK26</h2>
+      <div class="quote-block"><p>Bis 2030 entscheidet sich der Erfolg von Rechtsabteilungen und Kanzleien nicht nur an Modellen und Tools, sondern am Zusammenspiel von Menschen, Prozessen und Technologie.</p></div>
+      <p>Die LTK26 spricht nicht über KI als Selbstzweck. Sie zeigt, wie Rechtsabteilungen, Kanzleien und Unternehmen Prozesse, Rollen und Datenflüsse so verändern, dass Technologie in der Praxis Wirkung entfaltet.</p>
+      <div class="grid three">
+        <div class="card rule"><strong>Menschen</strong><p>Rollen, Kompetenzen, Führung und Zusammenarbeit in einer KI-gestützten Rechtsarbeit.</p></div>
+        <div class="card rule"><strong>Prozesse</strong><p>Bestehende Abläufe aufbrechen, neu bauen und auf Wertschöpfung ausrichten.</p></div>
+        <div class="card rule"><strong>Technologie</strong><p>KI und Legal Tech als Werkzeug. Nicht als Selbstzweck, nicht als Show-Effekt.</p></div>
+      </div>
+      <p class="todo">Noch einpflegen: finaler Claim bzw. Konferenztext, sobald freigegeben.</p>
+    </section>
+
+    <section id="bildsprache">
+      <h2>10. Bildsprache</h2>
+      <p>Erste Wahl sind <strong>echte Eventfotos</strong>. Sie zeigen, was die LTK ausmacht: Bühne, Workshops, Austausch, Networking und professionelle Energie.</p>
+      <div class="grid three">
+        <div class="card rule"><strong>Do</strong><ul><li>Echte Eventfotos (Bühne, Workshops, Networking)</li><li>helle, warme Business-Atmosphäre</li><li>Menschen im Kontext, nicht als Stock-Portrait</li><li>Objekte: Badge, Laptop, Programm, Bühne</li></ul></div>
+        <div class="card yellow-rule"><strong>Optional</strong><ul><li>dezente digitale Overlays</li><li>abstrakte Kreise/Linien in Teal</li><li>Jubiläums-Siegel „10 Jahre"</li></ul></div>
+        <div class="card no-rule"><strong>Don't</strong><ul><li>generische KI-Gesichter und Roboterhände</li><li>dunkle Tech-Klischees</li><li>zu viele Badges, QR-Codes, Icons</li><li>kleinteilige URLs und Hashtags auf Visuals</li></ul></div>
+      </div>
+      <h3>Foto-Behandlung</h3>
+      <div class="grid three">
+        <div class="card rule"><strong>Hell &amp; natürlich</strong><p>Leicht warm, natürliches Licht, keine starken Filter oder Duotone-Effekte.</p></div>
+        <div class="card rule"><strong>Ruhige Textzonen</strong><p>Text auf ruhige Bildbereiche oder auf eine eigene Fläche setzen. Nie quer über Gesichter.</p></div>
+        <div class="card rule"><strong>Konsistente Zuschnitte</strong><p>Innerhalb einer Serie gleiche Bildausschnitte und Formate verwenden.</p></div>
+      </div>
+      <p class="todo">Noch anlegen: kuratierter Foto-Pool mit 20-30 freigegebenen Bildern aus LTK24/LTK25.</p>
+    </section>
+
+    <section id="copy">
+      <h2>11. Textbausteine &amp; Sprache</h2>
+      <p class="intro">Diese Bausteine sind Ausgangspunkte. Für kurze Formate kürzen, aber Ton und Aussage beibehalten.</p>
+
+      <h3>Sprache &amp; Schreibweisen</h3>
+      <div class="grid three">
+        <div class="card rule"><strong>Anrede</strong><p>Sie-Form in allen Kanälen. Kein Duzen, auch nicht auf Social Media.</p></div>
+        <div class="card rule"><strong>Gendern</strong><p>Mit Doppelpunkt, konsistent zur Website: Teilnehmer:innen, Speaker:innen, Mandant:innen, Jurist:innen.</p></div>
+        <div class="card rule"><strong>Schreibweisen</strong><p>„Future-Law" (mit Bindestrich) · „Legal Tech Konferenz" · „LTK26" (ohne Leerzeichen) · „#LTK26" · „Legal Tech" und „KI" als feste Begriffe.</p></div>
+      </div>
+
+      <h3>Kernbotschaft</h3>
+      <div class="copy-table">
+        <div class="copy-row"><div class="label">Lang</div><div><p>Die Future-Law Legal Tech Konferenz 2026 zeigt, wie Rechtsabteilungen, Kanzleien und Unternehmen KI wirksam einsetzen: mit klaren Prozessen, neuen Rollen und Technologie, die zur Arbeit passt.</p><small>Für Website, Newsletter, Eventbeschreibung.</small></div></div>
+        <div class="copy-row"><div class="label">Mittel</div><div><p>KI wird dann wirksam, wenn Menschen, Prozesse und Technologie zusammenspielen.</p><small>Für LinkedIn, Ads, Header.</small></div></div>
+        <div class="copy-row"><div class="label">Kurz</div><div><p>Menschen. Prozesse. Technologie.</p><small>Für Visuals, Story, Badge, Wiedererkennung.</small></div></div>
+      </div>
+
+      <h3>Headline-Bausteine</h3>
+      <div class="copy-table">
+        <div class="copy-row"><div class="label">Strategisch</div><div><p>Was kommt nach der ersten KI-Welle?</p><small>Gut für Ads und Thought-Leadership.</small></div></div>
+        <div class="copy-row"><div class="label">Praxis</div><div><p>Wie wird KI in der Rechtsarbeit wirklich wirksam?</p><small>Gut für Workshop- und Programm-Kommunikation.</small></div></div>
+        <div class="copy-row"><div class="label">Transformation</div><div><p>Rechtsarbeit neu denken, nicht nur digitalisieren.</p><small>Gut für das LTK26-Leitthema.</small></div></div>
+        <div class="copy-row"><div class="label">Provokant</div><div><p>KI löst keine schlechten Prozesse.</p><small>Starker Social-/Ad-Hook; vor Nutzung intern freigeben.</small></div></div>
+        <div class="copy-row"><div class="label">Jubiläum</div><div><p>10 Jahre Legal Tech Konferenz. Zeit für die nächste Etappe.</p><small>Für Jubiläums-Posts und Kampagnenstart.</small></div></div>
+      </div>
+
+      <h3>Subline-Bausteine</h3>
+      <div class="grid three">
+        <div class="card"><strong>Praxis</strong><p>Konkrete Beispiele, Workshops und Austausch für Kanzleien, Rechtsabteilungen und Unternehmen.</p></div>
+        <div class="card"><strong>Strategie</strong><p>Wie Organisationen Prozesse, Rollen und Datenflüsse für KI neu ausrichten.</p></div>
+        <div class="card"><strong>Community</strong><p>Ein Tag für alle, die Legal Tech nicht nur beobachten, sondern anwenden wollen.</p></div>
+      </div>
+
+      <h3>CTA-Bausteine</h3>
+      <div class="grid three">
+        <div class="card yellow-rule"><strong>Ticket jetzt sichern</strong><p>Default für Ads und Landingpage-Traffic.</p></div>
+        <div class="card yellow-rule"><strong>Programm ansehen</strong><p>Wenn Inhalte und Agenda im Vordergrund stehen.</p></div>
+        <div class="card yellow-rule"><strong>Mehr erfahren</strong><p>Neutraler CTA für die frühe Kampagnenphase.</p></div>
+      </div>
+
+      <h3>Tonalität</h3>
+      <div class="tone-grid">
+        <div class="card rule"><strong>Klar</strong><p>Kurze Sätze, konkrete Begriffe, keine Buzzword-Ketten.</p></div>
+        <div class="card rule"><strong>Professionell</strong><p>Kompetent und hochwertig, aber nicht steif.</p></div>
+        <div class="card rule"><strong>Praktisch</strong><p>Immer Richtung Umsetzung: Prozesse, Rollen, Beispiele, Learnings.</p></div>
+      </div>
+      <div class="do-dont-row" style="margin-top:12px">
+        <div class="card rule"><strong>Lieber sagen</strong><p>„Wie wird KI in der Rechtsarbeit wirksam?"<br>„Prozesse neu denken."<br>„Konkrete Praxisbeispiele."</p></div>
+        <div class="card no-rule"><strong>Vermeiden</strong><p>„Revolutionieren Sie alles."<br>„Die Zukunft ist jetzt."<br>„KI verändert alles über Nacht."</p></div>
+      </div>
+    </section>
+
+    <section id="templates">
+      <h2>12. Formate &amp; Start-Templates</h2>
+      <h3>Kernformate</h3>
+      <div class="hero-meta" style="margin-top:0">
+        <span class="chip">Feed · 4:5</span>
+        <span class="chip">Story/Reel · 9:16</span>
+        <span class="chip">LinkedIn-Ad · quer</span>
+        <span class="chip">Newsletter-Header</span>
+        <span class="chip">Event-Screen · 16:9</span>
+        <span class="chip">Print/Rollup</span>
+      </div>
+      <p style="margin-top:12px">Jedes Asset entsteht aus einem Kernformat. Die Hierarchie bleibt gleich: <strong>Hook -> Nutzen -> Datum/Ort -> CTA</strong>.</p>
+      <p class="todo">Noch anlegen: Master-Templates in Canva, eines je Kernformat. Druckformate ergänzen, sobald Maße final sind.</p>
+      <h3>Beispiele</h3>
+      <div class="grid three">
+        <div class="template">
+          <div><span class="mini-label">Feed · 4:5</span><h4>KI ist kein Selbstzweck.</h4><p>Menschen · Prozesse · Technologie</p></div>
+          <a class="cta">Ticket jetzt sichern</a>
+        </div>
+        <div class="template light">
+          <div><span class="mini-label">Story · 9:16</span><h4>10 Jahre Legal Tech.</h4><p>Eine Community. Ein Tag. Konkrete Antworten.</p></div>
+          <a class="cta">Mehr erfahren</a>
+        </div>
+        <div class="template">
+          <div><span class="mini-label">Ad · quer</span><h4>Was kommt nach der ersten KI-Welle?</h4><p>Orientierung für Kanzleien, Legal Teams und Unternehmen.</p></div>
+          <a class="cta">Programm ansehen</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>13. Workflow &amp; Qualität</h2>
+      <div class="grid two">
+        <div class="card rule"><strong>Social Media</strong><p>Mit festen Serien und Templates arbeiten. Wiedererkennung ist wichtiger als jedes Mal ein neues Layout.</p></div>
+        <div class="card yellow-rule"><strong>Ads</strong><p>Hooks und Motive dürfen getestet werden. Farben, CTA-Form und Hierarchie bleiben gleich.</p></div>
+      </div>
+      <h3>Quelle der Wahrheit</h3>
+      <p>Dieses Briefing ist die Referenz für Medienproduktion. Wenn Regeln geändert werden, wird dieses Dokument aktualisiert, nicht nur ein einzelnes Asset.</p>
+      <p class="todo">Noch festlegen: zentraler Canva-/Drive-Ordner für Logos, Foto-Pool, Templates und Freigaben.</p>
+      <h3>Qualitätscheck vor Veröffentlichung</h3>
+      <ol>
+        <li>Eine klare Hauptbotschaft?</li>
+        <li>Auf dem Handy in 5 Sekunden verständlich?</li>
+        <li>Farben, Typografie und CTA nach diesem Briefing?</li>
+        <li>Fakten (Datum, Ort, Zahlen) gegen Abschnitt 1 geprüft?</li>
+        <li>Text aus den Bausteinen verwendet oder bewusst abgeleitet?</li>
+        <li>Keine ungeklärten Personen, Speaker oder Partner abgebildet?</li>
+        <li>Wirkt es eindeutig wie LTK26?</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <strong>LTK26 Medienbriefing</strong><br />
+    Arbeitsgrundlage für Social Media, Ads, Website, Newsletter, Event-Screens und Agent-generierte Inhalte.
+  </footer>
+  <script>
+    const copyButton = document.querySelector("#copyAgentPrompt");
+    const promptField = document.querySelector("#agentPrompt");
+    const copyStatus = document.querySelector("#copyStatus");
+
+    copyButton?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(promptField.value);
+        copyStatus.textContent = "Kopiert.";
+      } catch {
+        promptField.select();
+        document.execCommand("copy");
+        copyStatus.textContent = "Kopiert.";
+      }
+      window.setTimeout(() => {
+        copyStatus.textContent = "";
+      }, 2200);
+    });
+  </script>
+</body>
+</html>

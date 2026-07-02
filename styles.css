@@ -1,0 +1,146 @@
+:root {
+  --red: #e5332a;
+  --ink: #151515;
+  --muted: #777;
+  --bg: #f6f1e8;
+  --panel: #fffaf2;
+  --line: #ded2c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+button.active,
+form button {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.plain {
+  background: transparent;
+}
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+form {
+  width: min(380px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+form h1 {
+  margin: 0 0 18px;
+}
+
+input {
+  border: 1px solid var(--line);
+  padding: 11px 12px;
+}
+
+#error {
+  min-height: 22px;
+  margin: 0;
+  color: var(--red);
+}
+
+.app {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+aside h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+nav {
+  display: grid;
+  gap: 8px;
+}
+
+aside .plain {
+  margin-top: auto;
+}
+
+main {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+
+header h2 {
+  margin: 0;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}

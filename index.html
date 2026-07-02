@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Future Law System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="login" class="login" hidden>
+      <form id="loginForm">
+        <h1>Future Law System</h1>
+        <input id="password" type="password" placeholder="Passwort" autocomplete="current-password" />
+        <button>Login</button>
+        <p id="error"></p>
+      </form>
+    </div>
+
+    <div id="app" class="app" hidden>
+      <aside>
+        <h1>Future Law</h1>
+        <nav id="modules"></nav>
+        <button id="logout" class="plain">Logout</button>
+      </aside>
+
+      <main>
+        <header>
+          <h2 id="title"></h2>
+          <button id="reload" class="plain">Neu laden</button>
+        </header>
+        <iframe id="frame" title="Modul"></iframe>
+      </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "modules": [
+    {
+      "id": "ltk26",
+      "title": "LTK26 Wissensdatenbank",
+      "file": "index.html",
+      "enabled": true
+    }
+  ]
+}
